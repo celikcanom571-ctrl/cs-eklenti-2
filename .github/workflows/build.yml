@@ -1,23 +1,36 @@
-name: Build & Release CS3
-permissions:
-  contents: write
+name: Build CloudStream Plugins
 on:
   push:
     branches: [ "main" ]
   workflow_dispatch:
+permissions:
+  contents: write
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - name: Package .cs3
-        run: |
-          mkdir -p dist
-          zip -j "dist/ddiziprovider.cs3" "ddiziprovider/src/main/kotlin/com/firefoxforge/ddiziprovider/DdiziProvider.kt" "ddiziprovider/src/main/kotlin/com/firefoxforge/ddiziprovider/DdiziProviderPlugin.kt" "plugins.json"
-      - name: Publish Release v1
-        uses: softprops/action-gh-release@v2
+      - name: Checkout source
+        uses: actions/checkout@v4
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
         with:
-          tag_name: v1
-          files: dist/ddiziprovider.cs3
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          java-version: "17"
+          distribution: "temurin"
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v3
+        with:
+          gradle-version: "8.5"
+      - name: Build .cs3 & plugins.json
+        run: |
+          gradle make makePluginsJson --no-daemon
+      - name: Deploy to builds branch
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_branch: builds
+          publish_dir: ./build
+          force_orphan: true
+          keep_files: false
+          user_name: "github-actions[bot]"
+          user_email: "github-actions[bot]@users.noreply.github.com"
+          commit_message: "Build .cs3 plugins"
