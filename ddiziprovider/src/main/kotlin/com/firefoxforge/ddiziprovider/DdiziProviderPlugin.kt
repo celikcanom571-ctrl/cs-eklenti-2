@@ -6,5 +6,7 @@ import com.lagradost.cloudstream3.plugins.Plugin
 
 @CloudstreamPlugin
 class DdiziProviderPlugin : Plugin() {
-    override fun load(context: Context) { registerMainAPI(DdiziProvider()) }
+    override fun load(context: Context) {
+        registerMainAPI(DdiziProvider())
+    }
 }
