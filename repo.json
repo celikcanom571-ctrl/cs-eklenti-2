@@ -1,6 +1,6 @@
 {
   "name": "Ddizi Repo",
-  "description": "Ddizi - FirefoxForge v9.0",
+  "description": "Ddizi - FirefoxForge v10.0",
   "manifestVersion": 1,
   "pluginLists": [
     "https://raw.githubusercontent.com/celikcanom571-ctrl/cs-eklenti-2/builds/plugins.json"
