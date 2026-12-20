@@ -1,0 +1,18 @@
+[
+  {
+    "name": "DdiziProvider",
+    "internalName": "ddiziprovider",
+    "apiVersion": 1,
+    "version": 1,
+    "authors": [
+      "celikcanom571-ctrl"
+    ],
+    "status": 1,
+    "tvTypes": [
+      "Movie",
+      "TvSeries"
+    ],
+    "description": "DdiziProvider - FirefoxForge v8.0",
+    "url": "https://github.com/celikcanom571-ctrl/cs-eklenti-2/releases/download/v1/ddiziprovider.cs3"
+  }
+]
