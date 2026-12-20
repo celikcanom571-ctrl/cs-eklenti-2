@@ -1,4 +1,6 @@
-name: Build CloudStream Plugin
+name: Build & Release CS3
+permissions:
+  contents: write
 on:
   push:
     branches: [ "main" ]
@@ -8,4 +10,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: echo "Ready for CloudStream CI"
+      - name: Package .cs3
+        run: |
+          mkdir -p dist
+          zip -j "dist/ddiziprovider.cs3" "ddiziprovider/src/main/kotlin/com/firefoxforge/ddiziprovider/DdiziProvider.kt" "ddiziprovider/src/main/kotlin/com/firefoxforge/ddiziprovider/DdiziProviderPlugin.kt" "plugins.json"
+      - name: Publish Release v1
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1
+          files: dist/ddiziprovider.cs3
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
