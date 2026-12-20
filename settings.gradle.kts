@@ -1,2 +1,2 @@
-rootProject.name = "DdiziRepo"
-include(":ddizi")
+rootProject.name = "DdiziProviderRepo"
+include(":ddiziprovider")
