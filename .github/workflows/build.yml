@@ -1,0 +1,11 @@
+name: Build CloudStream Plugin
+on:
+  push:
+    branches: [ "main" ]
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: echo "Ready for CloudStream CI"
