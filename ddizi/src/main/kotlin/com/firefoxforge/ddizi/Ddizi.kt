@@ -10,15 +10,7 @@ class Ddizi : MainAPI() {
     override var lang = "tr"
     override val supportedTypes = setOf(TvType.Movie, TvType.TvSeries)
 
-    override suspend fun search(query: String): List<SearchResponse> {
-        return emptyList()
-    }
-
-    override suspend fun load(url: String): LoadResponse? {
-        return newMovieLoadResponse(name, url, TvType.Movie, url) {}
-    }
-
-    override suspend fun loadLinks(data: String, isCasting: Boolean, subtitleCallback: (SubtitleFile) -> Unit, callback: (ExtractorLink) -> Unit): Boolean {
-        return false
-    }
+    override suspend fun search(query: String): List<SearchResponse> = emptyList()
+    override suspend fun load(url: String): LoadResponse? = newMovieLoadResponse(name, url, TvType.Movie, url) {}
+    override suspend fun loadLinks(data: String, isCasting: Boolean, subtitleCallback: (SubtitleFile) -> Unit, callback: (ExtractorLink) -> Unit): Boolean = false
 }
