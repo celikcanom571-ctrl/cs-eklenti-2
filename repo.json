@@ -1,6 +1,6 @@
 {
   "name": "DdiziProvider Repo",
-  "description": "DdiziProvider - FirefoxForge v10.7",
+  "description": "DdiziProvider - FirefoxForge v10.7.1",
   "manifestVersion": 1,
   "pluginLists": [
     "https://raw.githubusercontent.com/celikcanom571-ctrl/cs-eklenti-2/builds/plugins.json"
